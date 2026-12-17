@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Twin Observatory — Spot the Difference</title>
+<meta name="description" content="Five hand-painted twin scenes — an observatory, a night train, a reef post office, a rooftop greenhouse and a harbour market. Find all 40 differences before the clock runs out.">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <h1><span class="spark">&#10022;</span> The Twin Observatory</h1>
+      <p id="sceneSub">Two near-identical pictures — spot every difference</p>
+    </div>
+    <div id="remainBox" aria-label="Differences remaining">
+      <span id="remainNum">8</span>
+      <small>differences remain</small>
+    </div>
+    <div class="hud">
+      <div class="row"><span class="lab">Score</span><span id="scoreVal">0</span></div>
+      <div class="row"><span class="lab">Hearts</span><span id="hearts">&#10084;&#10084;&#10084;</span></div>
+      <div class="row"><span class="lab">Time</span><span id="clockVal">3:00</span></div>
+    </div>
+  </header>
+
+  <div id="timerTrack" aria-hidden="true"><div id="timerBar"></div></div>
+
+  <main>
+    <div class="panelWrap">
+      <div class="panelTag"><span><b>Original</b></span><span id="sceneNameA"></span></div>
+      <canvas id="panelA" class="panel" width="600" height="450" tabindex="0"
+        aria-label="Original picture. Click a difference, or move the brass reticle with the arrow keys and press Enter."></canvas>
+    </div>
+    <div class="panelWrap">
+      <div class="panelTag"><span><b>The Twin</b></span><span id="sceneNameB"></span></div>
+      <canvas id="panelB" class="panel" width="600" height="450" tabindex="0"
+        aria-label="Twin picture. Click a difference, or move the brass reticle with the arrow keys and press Enter."></canvas>
+    </div>
+  </main>
+
+  <footer>
+    <div id="dots" aria-label="Progress"></div>
+    <div id="status" role="status" aria-live="polite">Pick a scene and press Play.</div>
+    <button id="hintBtn" type="button">Hint (2)</button>
+    <button id="pauseBtn" type="button" class="ghost">Pause</button>
+    <button id="restartBtn" type="button" class="ghost">Restart</button>
+    <button id="muteBtn" type="button" class="ghost" aria-pressed="false">Sound on</button>
+    <button id="helpBtn" type="button" class="ghost">Help</button>
+  </footer>
+
+  <nav id="tourStrip" aria-label="The five twin scenes"></nav>
+</div>
+
+<div id="cover" class="overlay">
+  <div class="sheet">
+    <h2>&#10022; The Twin Observatory &#10022;</h2>
+    <p class="sub">Five places, each painted twice — with a handful of quiet changes.</p>
+    <p>Study the <b>Original</b> and its <b>Twin</b> side by side. Click a difference on
+       either picture to ring it. Find all <b>8</b> before the clock runs out —
+       but wrong clicks cost a heart.</p>
+    <div class="sceneGrid" id="sceneGrid" role="group" aria-label="Choose a scene"></div>
+    <div class="diffRow" id="diffRow" role="group" aria-label="Choose a difficulty"></div>
+    <button id="playBtn" type="button" class="bigPlay">Play</button>
+    <p class="keys" style="margin-top:14px">Mouse, or <b>arrow keys / WASD</b> + <b>Enter</b> ·
+       <b>H</b> hint · <b>P</b> pause · <b>M</b> mute · Best score: <b id="bestVal">—</b></p>
+  </div>
+</div>
+
+<div id="endSheet" class="overlay" hidden>
+  <div class="sheet">
+    <h2 id="endTitle">Scene complete!</h2>
+    <div class="stars" id="endStars">&#9733;&#9733;&#9733;</div>
+    <p class="stats" id="endStats"></p>
+    <div class="rowBtns">
+      <button id="nextBtn" type="button" class="bigPlay">Next scene</button>
+      <button id="againBtn" type="button" class="ghost">Play again</button>
+      <button id="menuBtn" type="button" class="ghost">All scenes</button>
+    </div>
+  </div>
+</div>
+
+<div id="pauseSheet" class="overlay" hidden>
+  <div class="sheet">
+    <h2>Paused</h2>
+    <p class="sub">The twins wait patiently. The clock does not move.</p>
+    <div class="rowBtns">
+      <button id="resumeBtn" type="button" class="bigPlay">Resume</button>
+      <button id="pauseMenuBtn" type="button" class="ghost">All scenes</button>
+    </div>
+  </div>
+</div>
+
+<div id="helpSheet" class="overlay" hidden>
+  <div class="sheet">
+    <h2>How to play</h2>
+    <p class="sub">Every scene hides 8 differences — recolours, vanishings, flips and quiet additions.</p>
+    <p><b>Click</b> either picture where they differ. A correct find rings the spot on
+       <b>both</b> panels and ticks a progress dot. A wrong click costs a heart and 25 points.</p>
+    <p>Finds in a row build a <b>streak bonus</b>. A <b>hint</b> rings one hidden difference
+       for 50 points. Finish with time to spare for a time bonus and up to three stars.</p>
+    <p class="keys"><b>Arrows / WASD</b> move the brass reticle · <b>Enter / Space</b> mark ·
+       <b>Tab</b> switch panel · <b>H</b> hint · <b>P</b> pause · <b>M</b> mute · <b>R</b> restart</p>
+    <div class="rowBtns"><button id="helpCloseBtn" type="button" class="bigPlay">Back to the hunt</button></div>
+  </div>
+</div>
+
+<p class="visuallyHidden" id="liveRegion" aria-live="polite"></p>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
